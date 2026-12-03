@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class TransicionNivel : MonoBehaviour
 {
@@ -21,6 +23,8 @@ public class TransicionNivel : MonoBehaviour
     private Coroutine corutinaTransicion;
     private bool enTransicion;
     private bool cargaEscenaIniciada;
+    private bool nivelCompletado;
+    private TMP_Text textoNivelCompletado;
 
     private float timeScalePrevio = 1f;
     private bool pausaIniciadaPorTransicion;
@@ -56,7 +60,7 @@ public class TransicionNivel : MonoBehaviour
 
     private void ManejarMuerteGlobal()
     {
-        if (enTransicion && !cargaEscenaIniciada)
+        if (enTransicion && !cargaEscenaIniciada && !nivelCompletado)
         {
             AbortarYRestaurar();
         }
@@ -106,7 +110,9 @@ public class TransicionNivel : MonoBehaviour
 
         enTransicion = true;
         cargaEscenaIniciada = false;
+        nivelCompletado = false;
 
+        AsegurarPanelFundido();
         BloquearJuegoEInventario();
         corutinaTransicion = StartCoroutine(EjecutarTransicionCoroutine(escenaLimpia));
         return true;
@@ -120,8 +126,7 @@ public class TransicionNivel : MonoBehaviour
 
         if (string.IsNullOrEmpty(escenaLimpia))
         {
-            Debug.LogError("[TransicionNivel] 'Nombre Escena Destino' está vacío. Configura una escena válida en el Inspector.", this);
-            return false;
+            return true;
         }
 
         if (!Application.CanStreamedLevelBeLoaded(escenaLimpia))
@@ -202,6 +207,14 @@ public class TransicionNivel : MonoBehaviour
             yield return new WaitForSecondsRealtime(duracionFundido);
         }
 
+        if (string.IsNullOrEmpty(escenaLimpia))
+        {
+            MostrarNivelCompletado();
+            nivelCompletado = true;
+            corutinaTransicion = null;
+            yield break;
+        }
+
         RegistrarRestablecimientoTimeScale();
         cargaEscenaIniciada = true;
 
@@ -253,6 +266,11 @@ public class TransicionNivel : MonoBehaviour
 
     private void RestaurarEstadoAnterior()
     {
+        if (textoNivelCompletado != null)
+        {
+            textoNivelCompletado.gameObject.SetActive(false);
+        }
+
         if (pausaIniciadaPorTransicion)
         {
             pausaIniciadaPorTransicion = false;
@@ -282,7 +300,53 @@ public class TransicionNivel : MonoBehaviour
         Time.timeScale = timeScalePrevio;
         enTransicion = false;
         cargaEscenaIniciada = false;
+        nivelCompletado = false;
         corutinaTransicion = null;
+    }
+
+    private void AsegurarPanelFundido()
+    {
+        if (canvasGroupFundido != null) return;
+
+        // Permite usar la salida incluso si su prefab no tiene un panel enlazado.
+        GameObject raiz = new GameObject("CanvasFundido", typeof(RectTransform), typeof(Canvas));
+        raiz.transform.SetParent(transform, false);
+        Canvas canvas = raiz.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 32760;
+
+        GameObject panel = new GameObject("Panel_FundidoNegro", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+        RectTransform rect = panel.GetComponent<RectTransform>();
+        rect.SetParent(raiz.transform, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        panel.GetComponent<Image>().color = Color.black;
+        canvasGroupFundido = panel.GetComponent<CanvasGroup>();
+        InicializarPanelFundidoInactivo();
+    }
+
+    private void MostrarNivelCompletado()
+    {
+        if (textoNivelCompletado == null)
+        {
+            GameObject texto = new GameObject("TextoNivelCompletado", typeof(RectTransform), typeof(TextMeshProUGUI));
+            RectTransform rect = texto.GetComponent<RectTransform>();
+            rect.SetParent(canvasGroupFundido.transform, false);
+            rect.anchorMin = new Vector2(0.1f, 0.1f);
+            rect.anchorMax = new Vector2(0.9f, 0.9f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            textoNivelCompletado = texto.GetComponent<TextMeshProUGUI>();
+            textoNivelCompletado.text = "Nivel completado";
+            textoNivelCompletado.alignment = TextAlignmentOptions.Center;
+            textoNivelCompletado.color = Color.white;
+            textoNivelCompletado.fontSize = 48f;
+            textoNivelCompletado.enableAutoSizing = true;
+            textoNivelCompletado.fontSizeMin = 18f;
+            textoNivelCompletado.fontSizeMax = 48f;
+            textoNivelCompletado.raycastTarget = false;
+        }
+        textoNivelCompletado.gameObject.SetActive(true);
     }
 
     private void InicializarPanelFundidoInactivo()

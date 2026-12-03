@@ -210,7 +210,10 @@ public static class FinalNivelMontajeEditor
             Exigir(imagen != null && imagen.color == Color.black && imagen.sprite == null && rect.anchorMin == Vector2.zero && rect.anchorMax == Vector2.one
                 && rect.offsetMin == Vector2.zero && rect.offsetMax == Vector2.zero, "Panel negro cubre toda la pantalla");
             Exigir(grupo.GetComponentInChildren<TMPro.TMP_Text>(true) == null && grupo.GetComponentInChildren<Button>(true) == null, "Fundido sin textos ni botones");
-            Exigir(t.NombreEscenaDestino == "Nivel2" && Mathf.Approximately(datosCambio.FindProperty("duracionFundido").floatValue, 1), "Destino Nivel2 y fundido de un segundo");
+            Exigir(string.IsNullOrWhiteSpace(t.NombreEscenaDestino)
+                || Application.CanStreamedLevelBeLoaded(t.NombreEscenaDestino.Trim()),
+                "Destino cargable o vacío para mostrar Nivel completado");
+            Exigir(datosCambio.FindProperty("duracionFundido").floatValue >= 0f, "Duracion del fundido válida");
             if (asset)
             {
                 Exigir(grupo.transform.IsChildOf(z.transform), "Canvas y panel pertenecen al prefab");
@@ -222,7 +225,7 @@ public static class FinalNivelMontajeEditor
                 Exigir(datosCambio.FindProperty("menuInventario").objectReferenceValue != null && datosCambio.FindProperty("pausaInventario").objectReferenceValue != null, "Inventario y pausa de la escena conectados");
             }
         }
-        foreach (string ruta in new[] { escena.path, Destino })
+        foreach (string ruta in new[] { escena.path })
             Exigir(EditorBuildSettings.scenes.Any(e => e.enabled && e.path == ruta), "Escena incluida en compilacion: " + ruta);
     }
 

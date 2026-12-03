@@ -258,6 +258,14 @@ public class MenuInventarioUI : MonoBehaviour
             {
                 MoverSeleccionActiva(1);
             }
+            else if (teclado.upArrowKey.wasPressedThisFrame)
+            {
+                MoverSeleccionVertical(-1);
+            }
+            else if (teclado.downArrowKey.wasPressedThisFrame)
+            {
+                MoverSeleccionVertical(1);
+            }
 
             return;
         }
@@ -534,6 +542,28 @@ public class MenuInventarioUI : MonoBehaviour
             % InventarioPersonaje.Capacidad;
 
         inventarioActivo.IntentarSeleccionar(nuevoIndice);
+    }
+
+    private void MoverSeleccionVertical(int direccion)
+    {
+        InventarioPersonaje inventarioActivo = ObtenerInventarioActivo();
+        if (inventarioActivo == null) return;
+
+        int indiceActual = inventarioActivo.IndiceSeleccionado;
+        int filaDestino = indiceActual / ColumnasPorPersonaje + direccion;
+        int inicioFila = filaDestino * ColumnasPorPersonaje;
+        if (inicioFila < 0 || inicioFila >= InventarioPersonaje.Capacidad) return;
+
+        int columnaActual = indiceActual % ColumnasPorPersonaje;
+        for (int paso = 0; paso < ColumnasPorPersonaje; paso++)
+        {
+            int candidato = inicioFila + (columnaActual + paso) % ColumnasPorPersonaje;
+            if (candidato < InventarioPersonaje.Capacidad && inventarioActivo.ObtenerItem(candidato) != null)
+            {
+                inventarioActivo.IntentarSeleccionar(candidato);
+                return;
+            }
+        }
     }
 
     private void AvanzarSeleccionRapida()

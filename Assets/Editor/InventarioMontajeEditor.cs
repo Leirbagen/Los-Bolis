@@ -79,6 +79,7 @@ public static class InventarioMontajeEditor
         if (fondoAnterior != null) { fondoAnterior.color = Color.clear; fondoAnterior.raycastTarget = false; }
         MenuInventarioUI menu = Obtener<MenuInventarioUI>(sistema.gameObject);
         PausaInventario pausa = Obtener<PausaInventario>(sistema.gameObject);
+        ConectarServicios(menu, true);
 
         RectTransform gestion = ObtenerRect(sistema, "PanelModoGestion");
         Estirar(gestion);
@@ -286,11 +287,101 @@ public static class InventarioMontajeEditor
         Object.DestroyImmediate(copia);
     }
 
+    [MenuItem("Tools/Los Bolis/Inventario/Conectar bombas e intercambio")]
+    public static void ConectarBombasEIntercambio()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("Sal del modo Play antes de conectar el inventario.");
+
+        Scene escena = SceneManager.GetActiveScene();
+        MenuInventarioUI menu = Buscar<MenuInventarioUI>(escena).Single();
+        string rutaPrefab = Carpeta + "/SistemaInventario.prefab";
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(rutaPrefab);
+        if (prefab == null || prefab.GetComponent<MenuInventarioUI>() == null)
+            throw new InvalidOperationException("Falta el prefab SistemaInventario con MenuInventarioUI.");
+        ObtenerPrefabBomba();
+
+        GameObject contenido = PrefabUtility.LoadPrefabContents(rutaPrefab);
+        try
+        {
+            ConectarServicios(contenido.GetComponent<MenuInventarioUI>(), false);
+            PrefabUtility.SaveAsPrefabAsset(contenido, rutaPrefab);
+        }
+        finally { PrefabUtility.UnloadPrefabContents(contenido); }
+
+        Undo.IncrementCurrentGroup();
+        int grupo = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName("Conectar bombas e intercambio");
+        ConectarServicios(menu, true);
+        Undo.CollapseUndoOperations(grupo);
+        EditorSceneManager.MarkSceneDirty(escena);
+        Selection.activeGameObject = menu.gameObject;
+        Debug.Log("[InventarioMontaje] Bombas e intercambio conectados en escena y prefab. Guarda la escena con Ctrl+S.");
+    }
+
+    private static void ConectarServicios(MenuInventarioUI menu, bool conUndo)
+    {
+        BombaColocada prefabBomba = ObtenerPrefabBomba();
+
+        IntercambioInventario intercambio = menu.GetComponent<IntercambioInventario>();
+        if (intercambio == null)
+            intercambio = conUndo ? Undo.AddComponent<IntercambioInventario>(menu.gameObject) : menu.gameObject.AddComponent<IntercambioInventario>();
+        ColocadorBombas bombas = menu.GetComponent<ColocadorBombas>();
+        if (bombas == null)
+            bombas = conUndo ? Undo.AddComponent<ColocadorBombas>(menu.gameObject) : menu.gameObject.AddComponent<ColocadorBombas>();
+
+        var datosBombas = new SerializedObject(bombas);
+        SerializedProperty referenciaBomba = datosBombas.FindProperty("prefabBombaColocada");
+        if (referenciaBomba.objectReferenceValue == null) referenciaBomba.objectReferenceValue = prefabBomba;
+        if (conUndo) datosBombas.ApplyModifiedProperties();
+        else datosBombas.ApplyModifiedPropertiesWithoutUndo();
+
+        var datosMenu = new SerializedObject(menu);
+        Asignar(datosMenu, "intercambioInventario", intercambio);
+        Asignar(datosMenu, "colocadorBombas", bombas);
+        if (conUndo) datosMenu.ApplyModifiedProperties();
+        else datosMenu.ApplyModifiedPropertiesWithoutUndo();
+        if (conUndo)
+        {
+            PrefabUtility.RecordPrefabInstancePropertyModifications(menu);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(bombas);
+        }
+    }
+
+    private static BombaColocada ObtenerPrefabBomba()
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Items/BombaColocada.prefab");
+        BombaColocada bomba = prefab != null ? prefab.GetComponent<BombaColocada>() : null;
+        if (bomba == null)
+            throw new InvalidOperationException("Falta el prefab BombaColocada con su componente en la raíz.");
+        return bomba;
+    }
+
+    private static void ValidarServicios(MenuInventarioUI menu)
+    {
+        var datos = new SerializedObject(menu);
+        IntercambioInventario intercambio = menu.GetComponent<IntercambioInventario>();
+        ColocadorBombas bombas = menu.GetComponent<ColocadorBombas>();
+        string ubicacion = EditorUtility.IsPersistent(menu) ? "prefab" : "escena";
+        Exigir(intercambio != null && intercambio.enabled
+            && datos.FindProperty("intercambioInventario").objectReferenceValue == intercambio,
+            "IntercambioInventario añadido, habilitado y conectado en " + ubicacion);
+        Exigir(bombas != null && bombas.enabled
+            && datos.FindProperty("colocadorBombas").objectReferenceValue == bombas,
+            "ColocadorBombas añadido, habilitado y conectado en " + ubicacion);
+        Exigir(new SerializedObject(bombas).FindProperty("prefabBombaColocada").objectReferenceValue != null,
+            "Prefab BombaColocada asignado en " + ubicacion);
+    }
+
     [MenuItem("Tools/Los Bolis/Inventario/Validar montaje")]
     public static void Validar()
     {
         Scene escena = SceneManager.GetActiveScene();
         MenuInventarioUI menu = Buscar<MenuInventarioUI>(escena).Single();
+        ValidarServicios(menu);
+        GameObject prefabSistema = AssetDatabase.LoadAssetAtPath<GameObject>(Carpeta + "/SistemaInventario.prefab");
+        Exigir(prefabSistema != null && prefabSistema.GetComponent<MenuInventarioUI>() != null, "Prefab SistemaInventario existente");
+        ValidarServicios(prefabSistema.GetComponent<MenuInventarioUI>());
         var datos = new SerializedObject(menu);
         foreach (string campo in new[] { "panelBarraInventario", "panelModoGestion", "textoEstadoModo", "pausaInventario" })
             Exigir(datos.FindProperty(campo).objectReferenceValue != null, "Referencia conectada: " + campo);
@@ -313,7 +404,7 @@ public static class InventarioMontajeEditor
                 Exigir(seleccion.GetComponent<Image>().color.a == 0, "Seleccion sin relleno " + i + ":" + j);
             }
         }
-        EscribirResultado(true, "validar", "Referencias correctas; 3 filas y 12 casillas.");
+        EscribirResultado(true, "validar", "Referencias correctas; 3 filas y 12 casillas; bombas e intercambio conectados en escena y prefab.");
     }
 
     private static RectTransform ObtenerRect(Transform padre, string nombre)

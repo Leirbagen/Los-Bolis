@@ -21,16 +21,17 @@ public class ArmaDistancia : MonoBehaviour
         raizJugador = transform.root;
     }
 
-    public void Disparar()
+    // Ahora devuelve true si realmente disparó, o false si sigue en cooldown
+    public bool Disparar()
     {
-         if (Time.time < proximoDisparoPermitido) return;
+        if (Time.time < proximoDisparoPermitido) return false;
 
-        if (prefabProyectil == null || camaraComp == null) return;
+        if (prefabProyectil == null || camaraComp == null) return false;
 
         // Registramos el momento exacto en el que podrá volver a disparar
         proximoDisparoPermitido = Time.time + tiempoEntreDisparos;
 
-        //Rayo matemático exacto desde el centro (0.5, 0.5) de la pantalla
+        // Rayo matemático exacto desde el centro (0.5, 0.5) de la pantalla
         Ray rayoCentroPantalla = camaraComp.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
         Vector3 puntoObjetivo = rayoCentroPantalla.GetPoint(distanciaRecta);
@@ -65,5 +66,7 @@ public class ArmaDistancia : MonoBehaviour
         {
             scriptPiedra.Inicializar(direccionDisparo, velocidadDisparo, distanciaViajeRecto, gravedadCaida, raizJugador);
         }
+
+        return true;
     }
 }

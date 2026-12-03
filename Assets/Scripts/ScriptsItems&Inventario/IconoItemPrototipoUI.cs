@@ -51,13 +51,33 @@ public class IconoItemPrototipoUI : MaskableGraphic
         }
         else
         {
-            Cuadro(vh, 6, 2, 12, 2, Color.black);
-            Cuadro(vh, 3, 5, 18, 12, Color.black);
-            Cuadro(vh, 6, 3, 12, 15, new Color32(61, 63, 65, 255));
-            Cuadro(vh, 5, 7, 14, 8, new Color32(74, 77, 80, 255));
-            Cuadro(vh, 7, 12, 3, 3, new Color32(149, 153, 155, 255));
-            Cuadro(vh, 11, 18, 3, 3, new Color32(139, 94, 39, 255));
-            Cuadro(vh, 14, 20, 5, 2, new Color32(226, 165, 58, 255));
+            // Manojo de siete cartuchos rojos, cinta negra y mecha, como el modelo.
+            Color sombra = new Color32(83, 20, 22, 255);
+            Color rojo = new Color32(190, 39, 36, 255);
+            Color luz = new Color32(239, 78, 56, 255);
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 3 + i * 6;
+                float y = i == 1 ? 2 : 4;
+                Cuadro(vh, x, y, 6, 15, oscuro);
+                Cuadro(vh, x + 1, y + 1, 4, 14, sombra);
+                Cuadro(vh, x + 1, y + 2, 3, 12, rojo);
+                Cuadro(vh, x + 1, y + 4, 1, 8, luz);
+            }
+            Cuadro(vh, 3, 7, 18, 3, new Color32(24, 25, 28, 255));
+            Cuadro(vh, 4, 9, 16, 1, new Color32(64, 65, 68, 255));
+            Vector2[] extremos = { new Vector2(12, 19), new Vector2(7, 17), new Vector2(17, 17),
+                new Vector2(12, 15), new Vector2(7, 12), new Vector2(17, 12), new Vector2(12, 10) };
+            foreach (Vector2 centro in extremos)
+            {
+                Cuadro(vh, centro.x - 2, centro.y - 3, 4, 6, sombra);
+                Cuadro(vh, centro.x - 3, centro.y - 2, 6, 4, sombra);
+                Cuadro(vh, centro.x - 2, centro.y - 2, 4, 4, rojo);
+                Cuadro(vh, centro.x - 2, centro.y + 1, 3, 1, luz);
+                Cuadro(vh, centro.x - 1, centro.y - 1, 2, 2, oscuro);
+            }
+            Cuadro(vh, 11, 19, 1, 3, new Color32(161, 89, 33, 255));
+            Cuadro(vh, 12, 21, 4, 1, new Color32(225, 137, 44, 255));
         }
     }
 

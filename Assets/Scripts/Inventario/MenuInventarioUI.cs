@@ -82,6 +82,7 @@ public class MenuInventarioUI : MonoBehaviour
     [SerializeField] private Key usarObjeto = Key.F;
     [SerializeField] private Key cerrarInventario = Key.Escape;
     [SerializeField] private Key confirmarTransferencia = Key.Enter;
+    [SerializeField] private Key soltarObjeto = Key.X;
 
     [Header("Visualización y paneles")]
     [Tooltip("Contenedor de los tres inventarios. Puede mantenerse visible durante el juego.")]
@@ -200,6 +201,13 @@ public class MenuInventarioUI : MonoBehaviour
         {
             if (TransferenciaPendiente)
             {
+                if (FuePulsada(teclado, soltarObjeto))
+                {
+                    intercambioInventario.IntentarSoltarItem();
+                    ActualizarVistaCompleta();
+                    return;
+                }
+
                 if (FuePulsada(teclado, abrirInventario))
                 {
                     CerrarMenu();

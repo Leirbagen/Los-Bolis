@@ -14,6 +14,7 @@ public class ProyectilPiedra : MonoBehaviour
     private Transform dueñoDisparo;
     private bool inicializado = false;
     private bool haImpactado = false;
+    public int dano = 1;
 
 
     public void Inicializar(Vector3 direccion, float velocidad, float distRecta, float grav, Transform dueño)
@@ -96,7 +97,11 @@ public class ProyectilPiedra : MonoBehaviour
 
         if (hit.collider.CompareTag("Enemigo"))
         {
-            Debug.Log("Impacto : " + hit.collider.name);
+            EnemigoBase enemigo = hit.collider.GetComponentInParent<EnemigoBase>();
+            if (enemigo != null)
+            {
+                enemigo.RecibirDano(dano);
+            }
         }
 
         Destroy(gameObject);

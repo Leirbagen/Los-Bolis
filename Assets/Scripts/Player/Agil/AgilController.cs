@@ -437,4 +437,8 @@ public class AgilController : MonoBehaviour
             DesbloquearPersonajeYCamara();
         }
     }
+    public void ReproducirSonidoSalto()
+    {
+        AudioManager.Instancia?.ReproducirSFX("Saltar");
+    }
 }

@@ -42,6 +42,9 @@ public class AgilController : MonoBehaviour
     public float duracionRebote = 0.35f;
     public SensorCascoAgil sensorCasco;
 
+    public float tiempoParaAburrirse = 15.0f;
+    private float timerQuieto = 0.0f;
+
     private ThirdPersonController controladorBase;
     private CharacterController characterController;
     private StarterAssetsInputs inputs;
@@ -111,6 +114,7 @@ public class AgilController : MonoBehaviour
             {
                 Tiempo_Aturdido = 0f;
                 Estado_Actual = EstadoAgil.En_Reposo;
+                animator.SetBool("EstaAturdido", false);
                 if (Es_Activo) DesbloquearPersonajeYCamara();
             }
             return;
@@ -165,6 +169,7 @@ public class AgilController : MonoBehaviour
         }
 
         Estado_Actual = (inputs.move != Vector2.zero) ? EstadoAgil.Corriendo : EstadoAgil.En_Reposo;
+        ActualizarAnimacionAburrido();
     }
 
     // --- REGLA 4: PLATAFORMA COOPERATIVA SOBRE EL ESCUDO ---
@@ -228,6 +233,28 @@ public class AgilController : MonoBehaviour
         inputs.move = new Vector2(Mathf.Sin(rad), Mathf.Cos(rad));
     }
 
+    private void ActualizarAnimacionAburrido()
+    {
+        bool estaQuieto = (Estado_Actual == EstadoAgil.En_Reposo)
+                          && En_Suelo
+                          && LeerMovimientoReal() == Vector2.zero
+                          && !inputs.jump;
+
+        if (estaQuieto)
+        {
+            timerQuieto += Time.deltaTime;
+            if (timerQuieto >= tiempoParaAburrirse)
+            {
+                if (animator != null) animator.SetBool("Aburrido", true);
+            }
+        }
+        else
+        {
+            timerQuieto = 0f;
+            if (animator != null) animator.SetBool("Aburrido", false);
+        }
+    }
+
     private Vector2 LeerMovimientoReal()
     {
         Vector2 dir = Vector2.zero;
@@ -260,6 +287,8 @@ public class AgilController : MonoBehaviour
 
     private void IniciarEmbestida()
     {
+        timerQuieto = 0f;
+        animator.SetBool("Aburrido", false);
         embestidaActiva = true;
         timerDerrape = 0f;
         Tiempo_Embestida_Restante = duracionMaximaEmbestida;
@@ -343,7 +372,9 @@ public class AgilController : MonoBehaviour
         {
             animator.SetFloat("Speed", 0f);
             animator.SetFloat("MotionSpeed", 0f);
-            animator.SetTrigger("Aturdido");
+            animator.SetBool("Aburrido", false);
+            animator.SetBool("EstaAturdido", true);
+            animator.SetTrigger("Chocar");
         }
 
         Estado_Actual = EstadoAgil.Aturdido;
@@ -385,6 +416,8 @@ public class AgilController : MonoBehaviour
 
     public void SetPersonajeActivo(bool activo)
     {
+        timerQuieto = 0f;
+        animator.SetBool("Aburrido", false);
         Es_Activo = activo;
         if (!Es_Activo)
         {

@@ -58,11 +58,18 @@ public class GameManager : MonoBehaviour
             MonoBehaviour playerInput = armaduras[indice].GetComponent("PlayerInput") as MonoBehaviour;
             MonoBehaviour starterInputs = armaduras[indice].GetComponent("StarterAssetsInputs") as MonoBehaviour;
             MonoBehaviour rudoCtrl = armaduras[indice].GetComponent("RudoController") as MonoBehaviour;
+            MonoBehaviour fuerteCtrl = armaduras[indice].GetComponent("FuerteController") as MonoBehaviour;
+            AgilController agilCtrl = armaduras[indice].GetComponent<AgilController>();
 
             if (tpc != null) tpc.enabled = estado;
             if (playerInput != null) playerInput.enabled = estado;
             if (starterInputs != null) starterInputs.enabled = estado;
             if (rudoCtrl != null) rudoCtrl.enabled = estado;
+            if (fuerteCtrl != null) fuerteCtrl.enabled = estado;
+
+            // En Ágil usamos Es_Activo en lugar de enabled para que siga moviéndose
+            // sobre el escudo de Fuerte cuando cambias de personaje, pero sin leer teclas.
+            if (agilCtrl != null) agilCtrl.Es_Activo = estado;
         }
 
         if (camarasVirtuales.Length > indice && camarasVirtuales[indice] != null)

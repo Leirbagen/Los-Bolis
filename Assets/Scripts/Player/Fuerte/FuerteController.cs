@@ -8,10 +8,15 @@ public class FuerteController : MonoBehaviour
     [Header("Referencias de la Plantilla")]
     [SerializeField] private ThirdPersonController controladorTerceraPersona;
     [SerializeField] private StarterAssetsInputs entradasPlantilla;
+    [SerializeField] private Animator animator;
 
     [Header("Configuración de Escudos")]
     [SerializeField] private Collider colliderEscudoFrontal;
     [SerializeField] private Collider colliderPlataformaSuperior;
+
+    [Header("Animación de Aburrido")]
+    [SerializeField] private float tiempoParaAburrirse = 15.0f;
+    private float timerQuieto = 0f;
 
     [Header("Ajustes Físicos de Fuerte")]
     [SerializeField] private float velocidadBase = 2.0f;
@@ -57,7 +62,7 @@ public class FuerteController : MonoBehaviour
     // --- VARIABLES DE INERCIA
     private float velocidadRotacionYaw;
     private float velocidadRotacionPitch;
-    private float velocidadCuerpoYaw; 
+    private float velocidadCuerpoYaw;
 
     private FieldInfo campoVelocidadCaida;
     private FieldInfo campoTargetYaw;
@@ -68,6 +73,7 @@ public class FuerteController : MonoBehaviour
     {
         if (controladorTerceraPersona == null) controladorTerceraPersona = GetComponent<ThirdPersonController>();
         if (entradasPlantilla == null) entradasPlantilla = GetComponent<StarterAssetsInputs>();
+        if (animator == null) animator = GetComponent<Animator>();
 
         var flags = BindingFlags.NonPublic | BindingFlags.Instance;
         campoVelocidadCaida = typeof(ThirdPersonController).GetField("_verticalVelocity", flags);
@@ -87,6 +93,12 @@ public class FuerteController : MonoBehaviour
         }
 
         ActualizarPosicionEscudo();
+    }
+
+    private void OnDisable()
+    {
+        timerQuieto = 0f;
+        if (animator != null) animator.SetBool("Aburrido", false);
     }
 
     private void Update()
@@ -112,6 +124,28 @@ public class FuerteController : MonoBehaviour
 
         GestionarPlaneo();
         GestionarVelocidadPlaneo();
+        ActualizarAnimacionAburrido();
+    }
+
+    private void ActualizarAnimacionAburrido()
+    {
+        bool estaQuieto = !estaBloqueandoArriba
+                          && controladorTerceraPersona.Grounded
+                          && entradasPlantilla.move == Vector2.zero;
+
+        if (estaQuieto)
+        {
+            timerQuieto += Time.deltaTime;
+            if (timerQuieto >= tiempoParaAburrirse && animator != null)
+            {
+                animator.SetBool("Aburrido", true);
+            }
+        }
+        else
+        {
+            timerQuieto = 0f;
+            if (animator != null) animator.SetBool("Aburrido", false);
+        }
     }
 
     private void LateUpdate()
@@ -124,7 +158,7 @@ public class FuerteController : MonoBehaviour
             // 1. OBTENER VALORES ACTUALES
             float yawActual = 0f;
             float pitchActual = 0f;
-            float yawCuerpoActual = transform.eulerAngles.y; // Dónde mira el cuerpo AHORA
+            float yawCuerpoActual = transform.eulerAngles.y;
 
             if (campoTargetYaw != null) yawActual = (float)campoTargetYaw.GetValue(controladorTerceraPersona);
             if (campoTargetPitch != null) pitchActual = (float)campoTargetPitch.GetValue(controladorTerceraPersona);
@@ -138,7 +172,7 @@ public class FuerteController : MonoBehaviour
             if (campoTargetYaw != null) campoTargetYaw.SetValue(controladorTerceraPersona, yawSuavizado);
             if (campoTargetPitch != null) campoTargetPitch.SetValue(controladorTerceraPersona, pitchSuavizado);
 
-            transform.rotation = Quaternion.Euler(0, yawCuerpoSuavizado, 0); // El cuerpo gira fluido, sin tirones
+            transform.rotation = Quaternion.Euler(0, yawCuerpoSuavizado, 0);
 
             // 4. MATAR LA INERCIA DEL MOUSE
             if (campoRotationVelocity != null) campoRotationVelocity.SetValue(controladorTerceraPersona, 0f);
@@ -224,6 +258,16 @@ public class FuerteController : MonoBehaviour
         {
             colliderEscudoFrontal.gameObject.SetActive(true);
             colliderPlataformaSuperior.gameObject.SetActive(false);
+        }
+
+        if (animator != null)
+        {
+            animator.SetBool("EscudoArriba", estaBloqueandoArriba);
+            if (estaBloqueandoArriba)
+            {
+                timerQuieto = 0f;
+                animator.SetBool("Aburrido", false);
+            }
         }
     }
 

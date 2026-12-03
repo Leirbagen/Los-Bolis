@@ -4,6 +4,10 @@ public class ItemRecogible : MonoBehaviour
 {
     [SerializeField] private ItemDatos itemDatos;
 
+    [Header("Sonido de recogida")]
+    [SerializeField] private AudioClip sonidoAlRecoger;
+    [SerializeField, Range(0f, 1f)] private float volumenSonido = 1f;
+
     private bool recogido;
     private bool procesandoRecogida;
 
@@ -68,7 +72,25 @@ public class ItemRecogible : MonoBehaviour
 
         recogido = true;
         DesactivarColliders();
+        ReproducirSonidoRecogida();
         Destroy(gameObject);
+    }
+
+    private void ReproducirSonidoRecogida()
+    {
+        if (sonidoAlRecoger == null || volumenSonido <= 0f) return;
+
+        AudioManager audio = AudioManager.Instancia;
+        if (audio != null && audio.fuenteSFX != null && audio.fuenteSFX.isActiveAndEnabled)
+        {
+            audio.ReproducirSFX(sonidoAlRecoger, volumenSonido);
+            return;
+        }
+
+        // El sonido sigue reproduciendose aunque el item se destruya.
+        Camera camara = Camera.main;
+        AudioSource.PlayClipAtPoint(sonidoAlRecoger,
+            camara != null ? camara.transform.position : transform.position, volumenSonido);
     }
 
     private static bool EstaVivo(InventarioPersonaje inventario)

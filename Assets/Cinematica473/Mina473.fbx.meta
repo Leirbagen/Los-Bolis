@@ -1,0 +1,333 @@
+fileFormatVersion: 2
+guid: 6d7225c81ff91444eb839914ca2ae382
+ModelImporter:
+  serializedVersion: 24000
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M00_3Plant_Stem
+    second: {fileID: 2100000, guid: 4ee2dacc519ced44bb6cfe1f5b62e4b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M01_Cajon_con_mineral_Pintura_propia
+    second: {fileID: 2100000, guid: 96d1f180b193a234faf124e1c93afd0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M02_Carro_minero_Metal_pintado
+    second: {fileID: 2100000, guid: 3a3bcd3c5b5739044b070dedacfcb27f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M03_Cubo_con_asa_Pintura_propia
+    second: {fileID: 2100000, guid: 579a107b6bfe7004eb4262479157ea98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M04_Cylinder_001
+    second: {fileID: 2100000, guid: 36964f0317b878a438052ad018d0359d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M05_Escudo_modelo_original_Pintura_minera
+    second: {fileID: 2100000, guid: bc0d0302c58333b499a2837fe3f4f95a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M06_Farol_de_jaula_Pintura_propia
+    second: {fileID: 2100000, guid: ea4764be3d585744db2fbfe4341ebfc7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M07_Honda_banda_Pintura_minera
+    second: {fileID: 2100000, guid: e413aa15bbde6ef429c65fa32a47162a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M08_Honda_bolsa_de_cuero_Pintura_minera
+    second: {fileID: 2100000, guid: a7e539713e0930247a879b7b7ab28789, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M09_Honda_horquilla_de_madera_Pintura_minera
+    second: {fileID: 2100000, guid: ee366d26026148f42838e1f04c352918, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M10_Material
+    second: {fileID: 2100000, guid: 4c6a73d350d9c3e45ab396db53ec329f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M11_Material_Luz
+    second: {fileID: 2100000, guid: 0be2713b22abc3a42aa3d2027e678dd7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M12_Material_Overol
+    second: {fileID: 2100000, guid: e387f3e5da586014da9b096552c9d612, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M13_Material_Vidrio
+    second: {fileID: 2100000, guid: 27de6e16d2a083b44916f8ccfb998805, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M14_Material_camisa
+    second: {fileID: 2100000, guid: 68f7b8bf3301ba84bb6b968b728f15b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M15_Material_casco
+    second: {fileID: 2100000, guid: 1579d3b4b123e094d977ab66d6f66946, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M16_Material_pelo
+    second: {fileID: 2100000, guid: c8b0e20a9f22bcf4b84dc9009c6d5e80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M17_Material_zapatos
+    second: {fileID: 2100000, guid: 7e5140b0372aaa74381206ebcce2deff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M18_Material_003
+    second: {fileID: 2100000, guid: 621d34ac75ac6f94f821dad087847a73, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M19_Material_004
+    second: {fileID: 2100000, guid: f1ebf794cbd615f49a5331471d13e8b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M20_Material_007
+    second: {fileID: 2100000, guid: 46a6b198a7fa35a45a4523afbbfd3465, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M21_Material_008
+    second: {fileID: 2100000, guid: cdd876a603390414d9413de0e588d2a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M22_Material_010
+    second: {fileID: 2100000, guid: 8d3869b6f1c1384409861905e2aafc02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M23_Material_011
+    second: {fileID: 2100000, guid: 42811f85a3f8d884c8caed54974d0d82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M24_Mesa_de_trabajo_Pintura_propia
+    second: {fileID: 2100000, guid: d46840a0554d7554ebc27a8b35c7ccb6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M25_Pico_modelo_original_Pintura_minera
+    second: {fileID: 2100000, guid: 0ebdfb759f1e88341a559cb9eeadd822, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M26_Plane
+    second: {fileID: 2100000, guid: bece781b7e8cb1941abfd2ac2b5ce5d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M27_Rudo_Botas
+    second: {fileID: 2100000, guid: 3d6809dd4cafccd42a84bed833082df5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M28_Rudo_Casco_cafe_toon
+    second: {fileID: 2100000, guid: 76c2f87c0d4ec1042b30e9f806c76e39, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M29_Rudo_Cuerpo
+    second: {fileID: 2100000, guid: a706ef5c56f06554b9fb9f23e849d09e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M30_Rudo_Guantes
+    second: {fileID: 2100000, guid: 05ef60688b8ffd740aa5f6d6ce5f7f28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M31_Rudo_Pantalon
+    second: {fileID: 2100000, guid: 1e7e4edb1d076954ba9d1354e4c1678d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M32_Rudo_Polera
+    second: {fileID: 2100000, guid: 76b7284ce9886504b8146c15ee58fb67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M33_Sphere
+    second: {fileID: 2100000, guid: 7d45a79b7352ab045b5e7ae6130ff3d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Sphere_001
+    second: {fileID: 2100000, guid: 2e3b445b869a74f4fac83190d0694aa9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M35_Tabla_minera_colores_editables
+    second: {fileID: 2100000, guid: 744771026d1fa8142ac42710c5e3a416, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M36_Todo
+    second: {fileID: 2100000, guid: b39952ad695b7e5438d78c6bed88054f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M37_Via_minera_durmientes_y_acero
+    second: {fileID: 2100000, guid: 96e4bc1e8fa4add498240dcb8467cf12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M38_mina_interiror
+    second: {fileID: 2100000, guid: a498c96c0babbb2499789cd1d5abbd17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M39_montna
+    second: {fileID: 2100000, guid: be60508911644834ba0e0e64f08a18cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M40_oscuro
+    second: {fileID: 2100000, guid: 953b3705ac56e3d498748c3954b1301e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M41_plastico_transparente
+    second: {fileID: 2100000, guid: 3386abdd06586484d85f969c2f29ed41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M42_roca_deMina
+    second: {fileID: 2100000, guid: 1bedb996c6f66b146b85d43dc8cce9cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M43_roquita
+    second: {fileID: 2100000, guid: 83c036188eebca24fb8238452e8cacb1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M44_suelo
+    second: {fileID: 2100000, guid: 28aa78232de9cf64a81f344191c913d9, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.1
+    animationPositionError: 0.1
+    animationScaleError: 0.1
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

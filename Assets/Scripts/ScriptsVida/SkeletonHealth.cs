@@ -10,6 +10,7 @@ public class SkeletonHealth : MonoBehaviour
     public static event Action OnCualquierVidaCambiada;
 
     private float proximoDanoPermitido = 0f;
+    private Animator animator; 
 
     private void OnEnable()
     {
@@ -24,6 +25,7 @@ public class SkeletonHealth : MonoBehaviour
     private void Awake()
     {
         vidas = maxVidas;
+        animator = GetComponent<Animator>(); 
     }
 
     private void Start()
@@ -31,12 +33,10 @@ public class SkeletonHealth : MonoBehaviour
         OnCualquierVidaCambiada?.Invoke();
     }
 
-    // Unity llama a este método automáticamente cuando el CharacterController choca físicamente con un objeto sólido
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (Time.time < proximoDanoPermitido) return;
 
-        // Buscamos si el objeto sólido contra el que chocamos tiene el script EnemyDano
         EnemyDano peligro = hit.gameObject.GetComponentInParent<EnemyDano>();
 
         if (peligro != null)
@@ -57,6 +57,11 @@ public class SkeletonHealth : MonoBehaviour
         if (vidas <= 0)
         {
             GameManager.Instancia.DispararMuerteGlobal();
+        }
+        else if (animator != null)
+        {
+            // Dispara la animación propia de cada personaje
+            animator.SetTrigger("RecibirDano"); 
         }
     }
 

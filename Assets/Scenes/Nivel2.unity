@@ -6406,7 +6406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7426898885582204655, guid: 924cbd0f409e7934587458b8d7816880, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.59487987
+      value: 0.5879004
       objectReference: {fileID: 0}
     - target: {fileID: 7426898885582204655, guid: 924cbd0f409e7934587458b8d7816880, type: 3}
       propertyPath: m_LocalPosition.z
@@ -14242,7 +14242,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8944336655422409496, guid: fc43b2bb34f4f364d84657f57be930a3, type: 3}
       propertyPath: field of view
-      value: 40
+      value: 30.06
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409498, guid: fc43b2bb34f4f364d84657f57be930a3, type: 3}
       propertyPath: m_Name
@@ -14250,15 +14250,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: fc43b2bb34f4f364d84657f57be930a3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.09
+      value: -0.7600782
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: fc43b2bb34f4f364d84657f57be930a3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.358
+      value: 1.3950005
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: fc43b2bb34f4f364d84657f57be930a3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.14820528
+      value: 0.14820552
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: fc43b2bb34f4f364d84657f57be930a3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -18058,6 +18058,10 @@ PrefabInstance:
       propertyPath: capaEnemigos.m_Bits
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: 3605140086048920363, guid: 99d319f25799bfa48b3743dcf9f3d12c, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 5371ced29aabbe549bd29c4b41b1d806, type: 3}
     - target: {fileID: 7271108989982230865, guid: 99d319f25799bfa48b3743dcf9f3d12c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.26907825

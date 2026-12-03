@@ -7,6 +7,10 @@ public class PuertaDeslizante : MonoBehaviour
     [SerializeField] private Vector3 desplazamientoLocal = new Vector3(0f, 3f, 0f);
     [SerializeField, Min(0.01f)] private float velocidad = 3f;
 
+    [Header("Sonido de apertura")]
+    [SerializeField] private AudioClip sonidoAlAbrir;
+    [SerializeField, Range(0f, 1f)] private float volumenSonido = 1f;
+
     private Vector3 posicionLocalCerrada;
     private Vector3 posicionLocalAbierta;
     private bool inicializada;
@@ -44,6 +48,8 @@ public class PuertaDeslizante : MonoBehaviour
 
         AsegurarInicializacion();
 
+        ReproducirSonidoApertura();
+
         if (desplazamientoLocal.sqrMagnitude <= 0.000001f)
         {
             hojaMovil.localPosition = posicionLocalAbierta;
@@ -52,6 +58,22 @@ public class PuertaDeslizante : MonoBehaviour
         }
 
         abriendo = true;
+    }
+
+    private void ReproducirSonidoApertura()
+    {
+        if (sonidoAlAbrir == null || volumenSonido <= 0f) return;
+
+        AudioManager audio = AudioManager.Instancia;
+        if (audio != null && audio.fuenteSFX != null && audio.fuenteSFX.isActiveAndEnabled)
+        {
+            audio.ReproducirSFX(sonidoAlAbrir, volumenSonido);
+            return;
+        }
+
+        Camera camara = Camera.main;
+        AudioSource.PlayClipAtPoint(sonidoAlAbrir,
+            camara != null ? camara.transform.position : transform.position, volumenSonido);
     }
 
     private void Update()

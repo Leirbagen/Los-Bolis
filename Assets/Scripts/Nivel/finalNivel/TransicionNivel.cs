@@ -337,7 +337,7 @@ public class TransicionNivel : MonoBehaviour
             rect.anchorMax = new Vector2(0.9f, 0.9f);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             textoNivelCompletado = texto.GetComponent<TextMeshProUGUI>();
-            textoNivelCompletado.text = "Nivel completado";
+            textoNivelCompletado.text = "Nivel terminado";
             textoNivelCompletado.alignment = TextAlignmentOptions.Center;
             textoNivelCompletado.color = Color.white;
             textoNivelCompletado.fontSize = 48f;

@@ -10,7 +10,7 @@ public class SkeletonHealth : MonoBehaviour
     public static event Action OnCualquierVidaCambiada;
 
     private float proximoDanoPermitido = 0f;
-    private Animator animator; 
+    private Animator animator;
 
     private void OnEnable()
     {
@@ -25,7 +25,7 @@ public class SkeletonHealth : MonoBehaviour
     private void Awake()
     {
         vidas = maxVidas;
-        animator = GetComponent<Animator>(); 
+        animator = GetComponent<Animator>();
     }
 
     private void Start()
@@ -52,6 +52,7 @@ public class SkeletonHealth : MonoBehaviour
 
         vidas = Mathf.Clamp(vidas - cantidad, 0, maxVidas);
         Debug.Log("[-] " + gameObject.name + " recibió daño. Vidas: " + vidas);
+        AudioManager.Instancia?.ReproducirSFX("RecibirDano");
         OnCualquierVidaCambiada?.Invoke();
 
         if (vidas <= 0)
@@ -61,7 +62,7 @@ public class SkeletonHealth : MonoBehaviour
         else if (animator != null)
         {
             // Dispara la animación propia de cada personaje
-            animator.SetTrigger("RecibirDano"); 
+            animator.SetTrigger("RecibirDano");
         }
     }
 

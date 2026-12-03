@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ArmaMelee : MonoBehaviour
 {
+    public int dano = 1;
+
     private BoxCollider hitbox;
     private bool puedeHacerDaño = false;
 
@@ -12,7 +14,7 @@ public class ArmaMelee : MonoBehaviour
         hitbox.enabled = false;
     }
 
-    public void ActivarHitbox(bool estado) 
+    public void ActivarHitbox(bool estado)
     {
         puedeHacerDaño = estado;
         hitbox.enabled = estado;
@@ -20,10 +22,17 @@ public class ArmaMelee : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemigo")) 
+        if (!puedeHacerDaño) return;
+
+        if (other.CompareTag("Enemigo"))
         {
             AudioManager.Instancia?.ReproducirSFX("GolpearKinsa");
-            Debug.Log("haciendo daño a " + other.gameObject.name);
+
+            EnemigoBase enemigo = other.GetComponentInParent<EnemigoBase>();
+            if (enemigo != null)
+            {
+                enemigo.RecibirDano(dano);
+            }
         }
     }
 }

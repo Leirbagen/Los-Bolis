@@ -2,89 +2,55 @@ using UnityEngine;
 
 public class EnemigoBase : MonoBehaviour
 {
-    [Header("Eliminación Cuerpo a Cuerpo (Tecla X)")]
-    public float distanciaParaMatar = 2.8f;
+    [Header("Salud del Enemigo")]
+    public int vidaMaxima = 3;
+    protected int vidaActual;
 
-    [Header("Feedback Visual (Cubos/Cilindros)")]
-    public Renderer renderVisual;
-    public Color colorAtaque = Color.red;
-    public Color colorRecarga = Color.yellow;
-
+    // En el Marciano siempre es true; en el Robot solo es true cuando recarga
     protected bool puedeSerEliminado = true;
+
+    // Se mantiene para evitar errores en OnDrawGizmosSelected de los hijos
+    [HideInInspector] public float distanciaParaMatar = 2.8f;
 
     protected virtual void Start()
     {
-        if (renderVisual == null)
-        {
-            renderVisual = GetComponentInChildren<Renderer>();
-        }
-
-        ActualizarColorVisual(false);
+        vidaActual = vidaMaxima;
     }
 
     protected virtual void Update()
     {
-        if (Time.timeScale == 0f) return;
-
-        RevisarEliminacionConX();
+        // Ya no usa la tecla X
     }
 
-    private void RevisarEliminacionConX()
+    public virtual void RecibirDano(int cantidad)
     {
-        if (!Input.GetKeyDown(KeyCode.X)) return;
-
-        Transform vikingoActivo = ObtenerVikingoControlado();
-        if (vikingoActivo == null) return;
-
-        float distancia = Vector3.Distance(transform.position, vikingoActivo.position);
-        if (distancia <= distanciaParaMatar)
+        if (!puedeSerEliminado)
         {
-            if (puedeSerEliminado)
-            {
-                Debug.Log("[X] Eliminaste a " + gameObject.name + " de un solo golpe.");
-                gameObject.SetActive(false);
-            }
-            else
-            {
-                Debug.Log("[!] " + gameObject.name + " está en modo ataque. Espera a que recargue (amarillo) para matarlo con X.");
-            }
+            Debug.Log("[!] " + gameObject.name + " es invulnerable ahora (espera a que recargue).");
+            return;
+        }
+
+        vidaActual -= cantidad;
+        Debug.Log("[Enemigo] " + gameObject.name + " recibió " + cantidad + " de daño. Vida restante: " + vidaActual);
+
+        if (vidaActual <= 0)
+        {
+            Morir();
         }
     }
 
-    // Obtiene el transform que realmente se mueve (PlayerArmature con CharacterController)
+    protected virtual void Morir()
+    {
+        Debug.Log("[Enemigo] " + gameObject.name + " fue eliminado.");
+        gameObject.SetActive(false);
+    }
+
     protected Transform ObtenerCuerpoMovil(SkeletonHealth salud)
     {
         CharacterController cc = salud.GetComponentInChildren<CharacterController>();
         return cc != null ? cc.transform : salud.transform;
     }
 
-    // Encuentra qué vikingo estás controlando actualmente sin depender de GameManager
-    protected Transform ObtenerVikingoControlado()
-    {
-        SkeletonHealth[] vikingos = FindObjectsByType<SkeletonHealth>(FindObjectsSortMode.None);
-
-        for (int i = 0; i < vikingos.Length; i++)
-        {
-            SkeletonHealth salud = vikingos[i];
-            if (salud == null || !salud.gameObject.activeInHierarchy || salud.vidas <= 0) continue;
-
-            Transform cuerpo = ObtenerCuerpoMovil(salud);
-            MonoBehaviour tpc = cuerpo.GetComponent("ThirdPersonController") as MonoBehaviour;
-            if (tpc != null)
-            {
-                if (tpc.enabled) return cuerpo;
-                continue;
-            }
-
-            // Respaldo si el controlador tuviera otro nombre
-            MonoBehaviour input = cuerpo.GetComponent("PlayerInput") as MonoBehaviour;
-            if (input != null && input.enabled) return cuerpo;
-        }
-
-        return null;
-    }
-
-    // Busca al vikingo vivo más cercano dentro del rango y ángulo indicados
     protected Transform BuscarVikingoEnRango(float rango, bool detectarAtras, bool detectar360, float anguloVision)
     {
         SkeletonHealth[] vikingos = FindObjectsByType<SkeletonHealth>(FindObjectsSortMode.None);
@@ -136,7 +102,6 @@ public class EnemigoBase : MonoBehaviour
     {
         if (prefabProyectil == null || objetivo == null) return;
 
-        // Apunta al torso (+1 en Y) porque el pivote del personaje está en los pies
         Vector3 destino = objetivo.position + Vector3.up * 1f;
         Vector3 origenBase = puntoDisparo != null ? puntoDisparo.position : transform.position + Vector3.up * 1f;
         Vector3 direccion = (destino - origenBase).normalized;
@@ -151,11 +116,5 @@ public class EnemigoBase : MonoBehaviour
         }
     }
 
-    protected void ActualizarColorVisual(bool enRecarga)
-    {
-        if (renderVisual != null)
-        {
-            renderVisual.material.color = enRecarga ? colorRecarga : colorAtaque;
-        }
-    }
+    protected void ActualizarColorVisual(bool enRecarga) { }
 }

@@ -4635,22 +4635,6 @@ MonoBehaviour:
   thirdPersonControllerRudo: {fileID: 272264800}
   camaraApuntadoRudo: {fileID: 272264799}
   miraUIRudo: {fileID: 272264798}
---- !u!114 &228835991
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 228835985}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d34774436d6f5a64b975ae6d588dc2e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  alcance: 2
-  capasCerraduras:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!114 &228835990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4709,6 +4693,22 @@ MonoBehaviour:
     - {fileID: 2051174292}
     - {fileID: 1904623888}
     - {fileID: 1869330544}
+--- !u!114 &228835991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228835985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d34774436d6f5a64b975ae6d588dc2e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alcance: 2
+  capasCerraduras:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &235321213
 GameObject:
   m_ObjectHideFlags: 0
@@ -20176,6 +20176,14 @@ PrefabInstance:
     - target: {fileID: 2279774729607203720, guid: 10fed04cfaeb18743a704684759d0157, type: 3}
       propertyPath: m_Name
       value: PuertaAzul
+      objectReference: {fileID: 0}
+    - target: {fileID: 4604701636672379571, guid: 10fed04cfaeb18743a704684759d0157, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.9107175
+      objectReference: {fileID: 0}
+    - target: {fileID: 4604701636672379571, guid: 10fed04cfaeb18743a704684759d0157, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0146
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36118,6 +36126,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PuertaAmarilla
       objectReference: {fileID: 0}
+    - target: {fileID: 4510132013145323344, guid: 133c3fbfc4708f14b8d53621a1f2060c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.2983532
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510132013145323344, guid: 133c3fbfc4708f14b8d53621a1f2060c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0821
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37287,6 +37303,14 @@ PrefabInstance:
     - target: {fileID: 1816837185262824316, guid: f33da87dfd7ffd243a8f71b15aa25923, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329343998817509482, guid: f33da87dfd7ffd243a8f71b15aa25923, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.2580895
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329343998817509482, guid: f33da87dfd7ffd243a8f71b15aa25923, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0377
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

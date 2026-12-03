@@ -10,8 +10,27 @@ public class ItemRecogible : MonoBehaviour
 
     private bool recogido;
     private bool procesandoRecogida;
+    private InventarioPersonaje duenoAlSoltar;
+    private float distanciaParaRecoger;
 
     public ItemDatos ItemDatos => itemDatos;
+
+    public void ConfigurarComoSoltado(ItemDatos datos, InventarioPersonaje dueno)
+    {
+        itemDatos = datos;
+        duenoAlSoltar = dueno;
+        distanciaParaRecoger = Vector3.Distance(transform.position, dueno.transform.position) + 0.5f;
+    }
+
+    private void Update()
+    {
+        // Debe alejarse antes de poder recoger de nuevo su propio objeto.
+        if (duenoAlSoltar != null
+            && Vector3.Distance(transform.position, duenoAlSoltar.transform.position) > distanciaParaRecoger)
+        {
+            duenoAlSoltar = null;
+        }
+    }
 
     private void Awake()
     {
@@ -53,6 +72,8 @@ public class ItemRecogible : MonoBehaviour
         {
             return;
         }
+
+        if (inventario == duenoAlSoltar) return;
 
         procesandoRecogida = true;
         bool agregado;

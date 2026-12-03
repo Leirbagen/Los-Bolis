@@ -13,9 +13,16 @@ public class BombaColocada : MonoBehaviour
     [Header("Efecto visual opcional")]
     [SerializeField] private GameObject prefabEfectoVisual;
 
+    [Header("Sonidos")]
+    [SerializeField] private AudioClip sonidoAlColocar;
+    [SerializeField] private AudioClip sonidoMecha;
+    [SerializeField] private AudioClip sonidoExplosion;
+    [SerializeField, Range(0f, 1f)] private float volumenSonido = 1f;
+
     private bool armada;
     private bool explotada;
     private float tiempoRestante;
+    private AudioSource fuenteMecha;
 
     public bool Armada => armada;
     public bool Explotada => explotada;
@@ -57,6 +64,8 @@ public class BombaColocada : MonoBehaviour
 
         tiempoRestante = tiempoMecha;
         armada = true;
+        ReproducirSonido(sonidoAlColocar);
+        IniciarSonidoMecha();
     }
 
     private void Update()
@@ -82,6 +91,12 @@ public class BombaColocada : MonoBehaviour
 
         explotada = true;
         armada = false;
+
+        if (fuenteMecha != null)
+        {
+            fuenteMecha.Stop();
+        }
+        ReproducirSonido(sonidoExplosion);
 
         Vector3 origenExplosion = transform.position;
 
@@ -128,6 +143,36 @@ public class BombaColocada : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+
+    private void IniciarSonidoMecha()
+    {
+        if (sonidoMecha == null || volumenSonido <= 0f) return;
+
+        fuenteMecha = gameObject.AddComponent<AudioSource>();
+        fuenteMecha.playOnAwake = false;
+        fuenteMecha.clip = sonidoMecha;
+        fuenteMecha.loop = true;
+        fuenteMecha.spatialBlend = 0f;
+        fuenteMecha.volume = volumenSonido;
+        fuenteMecha.Play();
+    }
+
+    private void ReproducirSonido(AudioClip clip)
+    {
+        if (clip == null || volumenSonido <= 0f) return;
+
+        AudioManager audio = AudioManager.Instancia;
+        if (audio != null && audio.fuenteSFX != null && audio.fuenteSFX.isActiveAndEnabled)
+        {
+            audio.ReproducirSFX(clip, volumenSonido);
+            return;
+        }
+
+        // El sonido puede terminar aunque la bomba se destruya.
+        Camera camara = Camera.main;
+        AudioSource.PlayClipAtPoint(clip,
+            camara != null ? camara.transform.position : transform.position, volumenSonido);
     }
 
     private void IgnorarColisionesConDueno(GameObject dueno)
